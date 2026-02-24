@@ -1,44 +1,104 @@
-# m7d1-componentes
+# Componentes - Práctica Vue 3 + Vite
 
-This template should help get you started developing with Vue 3 in Vite.
+Este proyecto demuestra la comunicación entre componentes usando **Props**, **Eventos personalizados ($emit)** y **Hooks del ciclo de vida** en Vue 3 con `<script setup>`.
 
-## Recommended IDE Setup
+---
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## 1️⃣ Paso de datos con Props
 
-## Recommended Browser Setup
+Las **props** permiten enviar datos desde el componente **Padre** hacia el componente **Hijo**.
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+### En el Padre:
 
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
-npm install
+```vue
+<HijoComponente :mensaje="mensajePadre" />
 ```
 
-### Compile and Hot-Reload for Development
+* `mensaje` → nombre de la prop en el hijo.
+* `mensajePadre` → variable del padre.
+* `:` → indica binding dinámico.
 
-```sh
-npm run dev
+### En el Hijo:
+
+```js
+defineProps({
+  mensaje: String
+})
 ```
 
-### Compile and Minify for Production
+Las props son **solo lectura** en el componente hijo.
 
-```sh
-npm run build
+---
+
+## 2️⃣ Emisión de eventos con $emit
+
+Para enviar información del **Hijo al Padre**, se utilizan eventos personalizados.
+
+### En el Hijo:
+
+```js
+const emit = defineEmits(['respuestaHijo'])
+
+function enviarRespuesta() {
+  emit('respuestaHijo', 'Mensaje desde el hijo')
+}
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+* `defineEmits` declara los eventos que el componente puede emitir.
+* `emit('nombreEvento', dato)` envía información al padre.
 
-```sh
-npm run lint
+### En el Padre:
+
+```vue
+<HijoComponente @respuestaHijo="recibirRespuesta" />
 ```
+
+* `@respuestaHijo` escucha el evento.
+* `recibirRespuesta` es la función que recibe el dato enviado.
+
+---
+
+## 3️⃣ Hooks del ciclo de vida utilizados
+
+Se utilizaron los siguientes hooks en el componente Padre:
+
+### 🔹 onMounted
+
+Se ejecuta cuando el componente ya fue montado en el DOM.
+
+Uso típico:
+
+* Llamadas a APIs
+* Inicialización de datos
+
+---
+
+### 🔹 onUpdated
+
+Se ejecuta cada vez que cambia el estado reactivo y el componente se vuelve a renderizar.
+
+Ejemplo:
+
+* Cuando cambia una variable `ref`.
+
+---
+
+### 🔹 onBeforeUnmount
+
+Se ejecuta justo antes de que el componente sea eliminado del DOM.
+
+Uso típico:
+
+* Limpiar timers
+* Cancelar suscripciones
+* Liberar recursos
+
+---
+
+## 📌 Resumen
+
+* **Props** → Comunicación Padre ➝ Hijo.
+* **$emit** → Comunicación Hijo ➝ Padre.
+* **Hooks** → Permiten reaccionar a distintas etapas del ciclo de vida del componente.
+
+Este proyecto demuestra la comunicación bidireccional básica entre componentes en Vue 3.
